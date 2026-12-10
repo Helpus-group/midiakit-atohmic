@@ -1,0 +1,3 @@
+/* Neuro Noise · cx-neuro-noise */
+.cx-neuro-noise { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #000000; }
+.cx-neuro-noise canvas { display: block; width: 100%; height: 100%; }

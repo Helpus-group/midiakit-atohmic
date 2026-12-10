@@ -1,0 +1,13 @@
+/* Progress Steps · cx-progress-steps */
+.cx-progress-steps { --cx-pg-linha: var(--linha); --cx-pg-prog: var(--acento); --cx-pg-card: var(--fundo-2);
+  position: relative; list-style: none; margin: 0; padding: 0 0 0 64px; display: grid; gap: 22px; width: min(720px, 100%); }
+.cx-pg-trilho { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--cx-pg-linha); border-radius: 2px; }
+.cx-pg-trilho i { position: absolute; inset: 0; background: var(--cx-pg-prog); transform-origin: 50% 0; transform: scaleY(0); border-radius: inherit; }
+.cx-pg-etapa { position: relative; padding: 24px 26px; border-radius: var(--raio); background: var(--cx-pg-card); border: 1px solid var(--linha); opacity: .45; transform: translateX(8px); transition: opacity .5s, transform .5s var(--ease), border-color .5s; }
+.cx-pg-etapa.is-ativo { opacity: 1; transform: none; border-color: color-mix(in srgb, var(--cx-pg-prog) 40%, transparent); }
+.cx-pg-num { position: absolute; left: -64px; top: 18px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--fonte-texto);
+  background: var(--fundo); color: var(--texto-suave); box-shadow: inset 0 0 0 2px var(--cx-pg-linha); transition: background .4s, color .4s, box-shadow .4s; }
+.cx-pg-etapa.is-ativo .cx-pg-num { background: var(--cx-pg-prog); color: var(--acento-texto); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cx-pg-prog) 18%, transparent); }
+.cx-pg-etapa h3 { margin: 0 0 6px; font: 700 clamp(20px, 2.4vw, 28px)/1.15 var(--fonte-titulo); letter-spacing: -.02em; }
+.cx-pg-etapa p { margin: 0; color: var(--texto-suave); }
+@media (prefers-reduced-motion: reduce) { .cx-pg-etapa { transition: none; } }

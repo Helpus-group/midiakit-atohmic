@@ -1,0 +1,60 @@
+/* Numbered Plus Toggle · cx-numbered-plus-toggle
+   Card com foto escurecida ao fundo; itens numerados; o "+" gira e vira "×"; um aberto por vez. */
+.cx-numbered-plus-toggle {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  border-radius: calc(var(--raio) * .55);
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background: #111 var(--cx-npt-fundo, none) center / cover no-repeat;
+}
+.cx-numbered-plus-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .85));
+}
+.cx-npt-item { border-top: 1px solid rgb(255 255 255 / .16); }
+.cx-npt-item:first-child { border-top: 0; }
+.cx-npt-cab {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 46px 1fr 24px;
+  align-items: center;
+  width: 100%;
+  padding: 20px 22px;
+  cursor: pointer;
+  font: 500 16px/1.3 var(--fonte-texto);
+}
+.cx-npt-cab:focus-visible { outline: 2px solid var(--acento); outline-offset: -4px; border-radius: 8px; }
+.cx-npt-num { font-variant-numeric: tabular-nums; opacity: .9; }
+.cx-npt-ico { position: relative; width: 14px; height: 14px; justify-self: end; transition: transform .45s cubic-bezier(.65, 0, .35, 1); }
+.cx-npt-ico::before, .cx-npt-ico::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -.75px; background: currentColor; }
+.cx-npt-ico::after { transform: rotate(90deg); }
+.cx-npt-item.is-aberto .cx-npt-ico { transform: rotate(45deg); }
+.cx-npt-painel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.65, 0, .35, 1); }
+.cx-npt-item.is-aberto .cx-npt-painel { grid-template-rows: 1fr; }
+.cx-npt-painel > div { overflow: hidden; min-height: 0; }
+.cx-npt-corpo {
+  padding: 0 46px 22px 68px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / .86);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .35s var(--ease), transform .45s var(--ease);
+}
+.cx-npt-item.is-aberto .cx-npt-corpo { opacity: 1; transform: none; transition-delay: .15s; }
+.cx-npt-corpo p { margin: 0; }
+@media (max-width: 560px) {
+  .cx-npt-cab { grid-template-columns: 36px 1fr 20px; padding: 18px 16px; }
+  .cx-npt-corpo { padding: 0 16px 20px 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-npt-painel, .cx-npt-ico, .cx-npt-corpo { transition: none; }
+}

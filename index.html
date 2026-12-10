@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atohmic · Mídia kit · Psytrance</title>
+<meta name="description" content="Atohmic (Gabriel Mendelson) · psytrance brasileiro. Universo Paralello, Boom Festival (Dance Temple), dois #1 no Beatport, lançamentos por X7M, Vagalume, Minus32 e 360 Records. Booking pela HYT Lab.">
+<meta property="og:title" content="Atohmic · Matter becomes frequency">
+<meta property="og:description" content="Mídia kit do Atohmic · psytrance · booking.">
+<meta property="og:image" content="assets/fotos/hero-desk.webp">
+<meta name="theme-color" content="#ecebe6">
+<link rel="icon" href="assets/img/orbitas.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@200..800&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fotos/hero-desk.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/fotos/hero-mob.webp" media="(max-width: 760px)">
+<script>/* idioma antes de pintar: evita piscar o português para quem abre em inglês */
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("atohmic-lang"),l=q||s||((navigator.language||"pt").toLowerCase().indexOf("pt")===0?"pt":"en");document.documentElement.setAttribute("data-idioma",l==="en"?"en":"pt");}catch(e){}})();</script>
+
+<link rel="stylesheet" href="assets/cx/numbered-plus-toggle.css">
+<link rel="stylesheet" href="assets/cx/collage-spread.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Filtro de motion blur (rastro horizontal) usado nas fotos: o app.js muda a intensidade com a velocidade da rolagem -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="mb" x="-10%" y="0" width="120%" height="100%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="22 0" result="borrado"/>
+    <feOffset in="borrado" dx="34" dy="0" result="rastro"/>
+    <feColorMatrix in="rastro" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="fantasma"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="fantasma"/></feMerge>
+  </filter>
+</svg>
+
+<!-- Carregando -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/img/orbitas.webp" alt="" class="loader-atomo">
+  <span class="loader-barra"><i></i></span>
+</div>
+
+<!-- Linhas finas da grade (referência editorial) -->
+<div class="grade-linhas" aria-hidden="true"></div>
+
+<!-- Partículas (assets/js/particulas.js): 28 mil pontos que acompanham a navegação e formam os objetos de cada bloco -->
+<canvas id="fundoMandala" aria-hidden="true"></canvas>
+<canvas id="atomo3d" aria-hidden="true"></canvas>
+<canvas id="particulas" aria-hidden="true"></canvas>
+
+<header class="topo" id="topoBar">
+  <div class="topo-esq">
+    <a href="#topo" class="topo-marca" aria-label="Atohmic"><img src="assets/img/logo-branco.png" alt="Atohmic" width="1651" height="191"></a>
+    <span class="topo-meta">Psytrance<span class="so-desk" data-en=" · BRA &amp; USA"> · BRA &amp; EUA</span></span>
+  </div>
+  <div class="topo-dir">
+    <a href="#booking" class="topo-link">Booking ↗</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language" data-en-aria-label="Language / Idioma">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="topo-menu-bt" id="menuBt" aria-expanded="false" aria-controls="menuTela"><span class="topo-menu-txt">Menu</span><span class="topo-menu-ico" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu-tela" id="menuTela" aria-label="Seções" data-en-aria-label="Sections" hidden>
+  <ol>
+    <li><a href="#release"><span>01</span><b>Release</b></a></li>
+    <li><a href="#som"><span>02</span><b data-en="Sound">Sonoridade</b></a></li>
+    <li><a href="#marcos"><span>03</span><b data-en="Milestones">Marcos</b></a></li>
+    <li><a href="#conceito"><span>04</span><b data-en="Concept">Conceito</b></a></li>
+    <li><a href="#sets"><span>05</span><b>Sets</b></a></li>
+    <li><a href="#musica"><span>06</span><b data-en="Music">Música</b></a></li>
+    <li><a href="#galeria"><span>07</span><b data-en="Gallery">Galeria</b></a></li>
+    <li><a href="#redes"><span>08</span><b data-en="Social">Redes</b></a></li>
+    <li><a href="#booking"><span>09</span><b>Booking</b></a></li>
+    <li><a href="https://wa.me/5511941334056" target="_blank" rel="noopener"><span>↗</span><b>WhatsApp</b></a></li>
+  </ol>
+  <p class="menu-tela-rodape"><span>Atohmic · Psytrance</span><span data-en="Booking · HYT Lab">Booking · HYT Lab</span></p>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero escura" id="topo">
+<div class="hero-palco" id="heroPalco">
+  <picture>
+    <source media="(max-width: 760px)" srcset="assets/fotos/hero-mob.webp">
+    <img src="assets/fotos/hero-desk.webp" alt="Atohmic sob luz vermelha, de óculos escuros, com rastro de movimento" data-en-alt="Atohmic in red light, wearing dark sunglasses, with motion trails" class="hero-foto" fetchpriority="high">
+  </picture>
+  <div class="hero-veu"></div>
+  <div class="hero-base">
+    <h1 class="hero-nome"><img src="assets/img/logo-branco.png" alt="Atohmic" width="1651" height="191"></h1>
+    <div class="hero-atomo" id="heroAtomo"><img src="assets/img/sublogo.png" alt="" class="hero-atomo-reserva" aria-hidden="true"></div>
+  </div>
+  <p class="hero-frase"><span>Matter</span><span>·</span><span>Becomes</span><span>·</span><span>Frequency</span></p>
+</div>
+</section>
+
+<!-- 01 RELEASE -->
+<section class="secao release" id="release">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome">Release</p><p class="cab-sub">Gabriel Mendelson</p><p class="cab-num">(01)</p></header>
+    <div class="sec-corpo">
+      <h2 class="titulo revela"><span data-en="The mind">A mente</span> <span data-en="behind">por trás</span><br><span data-en="">de</span> <em>Atohmic.</em></h2>
+      <div class="release-grade">
+        <figure class="release-foto" id="pRelease">
+          <img src="assets/fotos/release.webp" alt="Atohmic sob luz vermelha, de óculos escuros, estendendo a mão para a câmera" data-en-alt="Atohmic in red light, wearing sunglasses, reaching toward the camera" class="p-foto" loading="lazy">
+          <figcaption><span>Gabriel Mendelson</span><span>Atohmic</span></figcaption>
+        </figure>
+        <div class="release-texto revela">
+          <div id="releaseTexto">
+            <p data-en="Gabriel Mendelson is the mind behind Atohmic, one of the most consistent rising names in Brazilian psytrance. Trained in music since childhood and rooted in a family of musicians, he has built a unique sonic identity that blends hypnotic groove, striking melodies and a strong emotional connection with the dancefloor.">Gabriel Mendelson é a mente por trás do Atohmic, um dos nomes em ascensão mais consistentes do psytrance brasileiro. Com formação musical desde a infância e raízes em uma família de músicos, construiu uma identidade sonora única que combina groove hipnótico, melodias marcantes e uma forte conexão emocional com a pista.</p>
+            <p data-en="His path includes performances at some of Brazil’s biggest festivals, such as Universo Paralello, Samsara, Mundo de Oz and Hipnótica, as well as international shows in Portugal and Colombia. His productions have echoed on legendary stages like the Dance Temple at Boom Festival, consolidating his global reach.">Sua trajetória inclui apresentações em alguns dos maiores festivais do Brasil, como Universo Paralello, Samsara, Mundo de Oz e Hipnótica, além de performances internacionais em Portugal e Colômbia. Suas produções já ecoaram em palcos lendários como o Dance Temple do Boom Festival, consolidando seu alcance global.</p>
+            <p data-en="On the charts, Atohmic stands out with multiple Beatport TOP 10s, including two #1s, and releases on major labels such as Minus32, X7M, Vagalume and 360 Records. Tracks like “Vivências” show his ability to combine dancefloor energy with emotional depth.">Nos charts, Atohmic se destaca com múltiplos TOP 10 no Beatport, incluindo dois #1, além de lançamentos por labels de peso como Minus32, X7M, Vagalume e 360 Records. Faixas como “Vivências” reforçam sua capacidade de unir energia de pista com profundidade emocional.</p>
+            <p data-en="More than music, Atohmic offers an experience: an intense psychedelic journey that connects body, mind and consciousness.">Mais do que música, Atohmic propõe uma experiência: uma jornada psicodélica intensa que conecta corpo, mente e consciência.</p>
+            <p class="release-hyt" data-en="In 2026, Atohmic joins HYT Lab, a creative hub connecting music, art, innovation and new possibilities within the creative industry. The partnership marks a new phase for the project, expanding its structure, reach and room for artistic growth.">Em 2026, Atohmic passa a integrar a HYT Lab, um hub criativo que conecta música, arte, inovação e novas possibilidades dentro da indústria criativa. A parceria marca uma nova fase do projeto, ampliando sua estrutura, alcance e possibilidades de desenvolvimento artístico.</p>
+          </div>
+          <button type="button" class="release-mais" id="releaseMais" aria-expanded="false"><span data-en="Read more">Ver mais</span> +</button>
+          <div class="acoes">
+            <button type="button" class="botao" id="copiarRelease"><span data-en="Copy release">Copiar release</span></button>
+            <a class="botao botao--linha" href="https://drive.google.com/drive/folders/1MZL2N8Pr3nPdHAzeg6u75w1lqMR70_tx?usp=drive_link" target="_blank" rel="noopener">Presskit ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SONORIDADE (manifesto em linhas, como a referência) -->
+<section class="secao som" id="som">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome" data-en="Sound">Sonoridade</p><p class="cab-sub" data-en="Read in four lines">Em quatro linhas</p><p class="cab-num">(02)</p></header>
+    <div class="sec-corpo">
+      <h2 class="manifesto revela" aria-label="Groove hipnótico, melodias marcantes, intensidade psicodélica." data-en-aria-label="Hypnotic groove, striking melodies, psychedelic intensity.">
+        <span class="mf-linha"><span data-en="Hypnotic">Groove</span> <img src="assets/fotos/som.webp" alt="" class="mf-foto mb"> <span data-en="groove,">hipnótico,</span></span>
+        <span class="mf-nota mf-nota--a" data-en="[A] Pulsing grooves, expansive melodies and psychedelic timbres.">[A] Grooves pulsantes, melodias expansivas e timbres psicodélicos.</span>
+        <span class="mf-linha mf-linha--2" data-en="striking melodies,">melodias marcantes,</span>
+        <span class="mf-linha mf-linha--3"><span data-en="psychedelic">intensidade</span></span>
+        <span class="mf-nota mf-nota--b" data-en="[B] Made to work physically on the dancefloor, built to last beyond it.">[B] Feita para funcionar fisicamente na pista, construída para permanecer além dela.</span>
+        <span class="mf-linha mf-linha--4"><em data-en="intensity.">psicodélica.</em></span>
+        <span class="mf-alvo" id="pSom" aria-hidden="true"></span>
+      </h2>
+      <div class="som-grade">
+        <div class="som-intro revela">
+          <p class="rotulo" data-en="Practice">Na pista</p>
+          <p class="frase-media" data-en="Hypnotic groove, striking melodies and psychedelic intensity, without losing the emotional connection with the dancefloor.">Groove hipnótico, melodias marcantes e intensidade psicodélica, sem perder a conexão emocional com a pista.</p>
+          <ul class="chips"><li>Psytrance</li><li data-en="Hypnotic groove">Groove hipnótico</li><li data-en="Melodic">Melódico</li></ul>
+          <figure class="som-mini"><img src="assets/fotos/hero.webp" alt="Atohmic enquadrando a câmera com as mãos" data-en-alt="Atohmic framing the camera with his hands" class="mb" loading="lazy"></figure>
+        </div>
+        <div class="som-acordeao revela">
+          <div data-cx="numbered-plus-toggle" data-inicial="0">
+            <div data-item><h3><span data-en="Psytrance influences">Influências no psytrance</span></h3><p data-en="Major7, Capital Monkey, Infected Mushroom, Durs, Samra, Interactive Noise, Krama, Phaxe, Ritmo, Ace Ventura, Gaudium, Martin Vice, Antinomy, Flegma, Astrix, Darwish, Basscanon, Vandeta, Omiki, Terra, Rexalted, Blastoyz, Pandora, Jilax, Vini Vici, Aura Vortex, Class A, Mandragora and Bubble.">Major7, Capital Monkey, Infected Mushroom, Durs, Samra, Interactive Noise, Krama, Phaxe, Ritmo, Ace Ventura, Gaudium, Martin Vice, Antinomy, Flegma, Astrix, Darwish, Basscanon, Vandeta, Omiki, Terra, Rexalted, Blastoyz, Pandora, Jilax, Vini Vici, Aura Vortex, Class A, Mandragora e Bubble.</p></div>
+            <div data-item><h3><span data-en="Beyond psytrance">Além do psytrance</span></h3><p data-en="The Beatles, Supertramp, Pink Floyd, Queen, Tipper, Opiou, Staunch, Savant, Rüfüs Du Sol, Culprate, Gameface, Skism, Flux Pavilion, Glebstar, Bassnectar, Leet, Zeds Dead, Victor Lou, Symbolico, Illusionize, Linkin Park, Planet Hemp, Rage Against the Machine, Collective Soul, Led Zeppelin, MGMT and Tame Impala.">The Beatles, Supertramp, Pink Floyd, Queen, Tipper, Opiou, Staunch, Savant, Rüfüs Du Sol, Culprate, Gameface, Skism, Flux Pavilion, Glebstar, Bassnectar, Leet, Zeds Dead, Victor Lou, Symbolico, Illusionize, Linkin Park, Planet Hemp, Rage Against the Machine, Collective Soul, Led Zeppelin, MGMT e Tame Impala.</p></div>
+            <div data-item><h3><span data-en="Collaborations">Colaborações</span></h3><p data-en="Swarup, Capital Monkey, FNX, Sabedoria, ASPX and Mac is Back.">Swarup, Capital Monkey, FNX, Sabedoria, ASPX e Mac is Back.</p></div>
+            <div data-item><h3><span data-en="Labels">Selos</span></h3><p data-en="Minus32, X7M Records, Vagalume Records, 360 Records, Dropzone Records and Geomagnetic Records. Early on: Soul Records Brazil, Woorpz Records, Psy-Attack Records, Let it Out Records and Infinity-Tunes.">Minus32, X7M Records, Vagalume Records, 360 Records, Dropzone Records e Geomagnetic Records. No começo: Soul Records Brazil, Woorpz Records, Psy-Attack Records, Let it Out Records e Infinity-Tunes.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MARCOS -->
+<section class="secao marcos" id="marcos">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome" data-en="Milestones">Marcos</p><p class="cab-sub">2015 → 2026</p><p class="cab-num">(03)</p></header>
+    <div class="sec-corpo">
+      <h2 class="titulo revela"><span data-en="Career">Marcos da</span> <span data-en="milestones">carreira</span></h2>
+
+      <ul class="numeros">
+        <li class="num-card revela"><span class="nc-topo"><span>Beatport</span><span>01</span></span><strong><span data-contar="2">0</span>×</strong><b data-en="#1 on Beatport">#1 no Beatport</b><small>“Revival” EP (2018) · “Jabuticaba Fields” (2022)</small></li>
+        <li class="num-card revela"><span class="nc-topo"><span>Beatport</span><span>02</span></span><strong><span data-contar="3">0</span></strong><b data-en="Beatport Top 10 releases">lançamentos no Top 10 do Beatport</b><small data-en="Psytrance charts">Charts de psytrance</small></li>
+        <li class="num-card revela"><span class="nc-topo"><span>YouTube</span><span>03</span></span><strong><span data-contar="250">0</span><sup data-en="k">mil</sup></strong><b data-en="plays on the Universo Paralello set">plays no set do Universo Paralello</b><small>2024</small></li>
+        <li class="num-card revela"><span class="nc-topo"><span>Instagram</span><span>04</span></span><strong><span data-contar="21">0</span><sup data-en="k">mil</sup></strong><b data-en="followers">seguidores</b><small>@atohmic_music</small></li>
+        <li class="num-card revela"><span class="nc-topo"><span>Spotify</span><span>05</span></span><strong><span data-contar="11.7" data-casas="1">0</span><sup data-en="k">mil</sup></strong><b data-en="monthly listeners">ouvintes mensais</b><small>Atohmic</small></li>
+      </ul>
+
+      <div class="edicoes">
+        <p class="ed-linha" aria-hidden="true"><span data-en="Eye line · highlights">Linha dos olhos · destaques</span></p>
+        <div class="ed-fila">
+          <article class="ed ed--g revela"><figure class="ed-moldura"><img src="assets/fotos/marco-up.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3 data-en="303 Stage &amp; Mainfloor">303 Stage e Mainfloor</h3><p class="ed-meta">Universo Paralello · 2017 → 2024</p><p data-en="From the Chill Out (2017) to Tropikalien (2020) and the 303 Stage line-up (2023 and 2024). In 2024 he premiered “Tropicus” on the Mainfloor alongside Capital Monkey.">Do Chill Out (2017) ao Tropikalien (2020) e ao line-up da 303 Stage (2023 e 2024). Em 2024 apresentou “Tropicus” no Mainfloor ao lado de Capital Monkey.</p><p class="ed-base"><span>01</span><span>Brasil</span></p></div></article>
+          <article class="ed ed--m revela"><figure class="ed-moldura"><img src="assets/fotos/marco-boom.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3>Dance Temple</h3><p class="ed-meta">Boom Festival · Portugal</p><p data-en="Atohmic tracks played at the Dance Temple of Boom Festival.">Faixas do Atohmic tocadas no Dance Temple do Boom Festival.</p><p class="ed-base"><span>02</span><span data-en="Worldwide">Mundo</span></p></div></article>
+          <article class="ed ed--p revela"><figure class="ed-moldura ed-moldura--q"><img src="assets/capas/vivencias.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3>Vivências</h3><p class="ed-meta">X7M Records · 2024</p><p data-en="It made a strong impact in Brazil.">Ganhou forte repercussão no Brasil.</p><p class="ed-base"><span>03</span><span data-en="Release">Lançamento</span></p></div></article>
+        </div>
+        <div class="ed-fila ed-fila--inv">
+          <article class="ed ed--p revela"><figure class="ed-moldura ed-moldura--q"><img src="assets/capas/grade-a.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3>Grade A</h3><p class="ed-meta">Swarup · 2024</p><p data-en="With DJ Swarup, founder of Universo Paralello.">Com DJ Swarup, fundador do Universo Paralello.</p><p class="ed-base"><span>04</span><span>Collab</span></p></div></article>
+          <article class="ed ed--m revela"><figure class="ed-moldura"><img src="assets/fotos/marco-intl.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3 data-en="Colombia &amp; Portugal">Colômbia e Portugal</h3><p class="ed-meta">2022 · 2025</p><p data-en="Village Festival Angelical Trance, in Colombia, and his first show in Portugal.">Village Festival Angelical Trance, na Colômbia, e a primeira apresentação em Portugal.</p><p class="ed-base"><span>05</span><span data-en="International">Internacional</span></p></div></article>
+          <article class="ed ed--g revela"><figure class="ed-moldura"><img src="assets/fotos/marco-housemag.webp" alt="" loading="lazy"></figure><div class="ed-ficha"><h3 data-en="Rising artist">Artista em ascensão</h3><p class="ed-meta">House Mag · 2025</p><p data-en="Featured by House Mag. The same year, “Lifeforms” and “Go Up” came out on 360 Records.">Citado pela House Mag. No mesmo ano, “Lifeforms” e “Go Up” saem pela 360 Records.</p><p class="ed-base"><span>06</span><span data-en="Press">Imprensa</span></p></div></article>
+        </div>
+      </div>
+
+      <div class="ano-a-ano" id="anoAno">
+        <div class="aa-esq">
+          <p class="rotulo"><span data-en="Year by year">Ano a ano</span> · <span data-en="From the first studio to the Universo Paralello line-up.">Do primeiro estúdio ao line-up do Universo Paralello.</span></p>
+          <p class="aa-ano" id="aaAno" aria-hidden="true">2015</p>
+        </div>
+        <div class="aa-dir">
+          <article class="aa-item" data-ano="2015"><p class="aa-rot"><span>2015</span><span>01 / 12</span></p><p class="aa-txt" data-en="Starts producing, creates the “Psydelson” project, plays his first show and builds his studio.">Começa a produzir, cria o projeto “Psydelson”, faz a primeira apresentação e monta o estúdio.</p></article>
+          <article class="aa-item" data-ano="2016"><p class="aa-rot"><span>2016</span><span>02 / 12</span></p><p class="aa-txt" data-en="Finishes his first track and returns to Brazil after a year and a half in the USA.">Finaliza a primeira track e volta ao Brasil depois de um ano e meio nos EUA.</p></article>
+          <article class="aa-item" data-ano="2017"><p class="aa-rot"><span>2017</span><span>03 / 12</span></p><p class="aa-txt" data-en="First festivals (Florest Festival and FAK). First track, “Flow”, on Soul Records Brazil, and the “Feel” EP on Woorpz Records. Releases on Psy-Attack, Let it Out and Infinity-Tunes. Creates the Alquimia Indoor event. First time at Universo Paralello (Chill Out).">Primeiros festivais (Florest Festival e FAK). Primeira track, “Flow”, pela Soul Records Brazil, e o EP “Feel” pela Woorpz Records. Lança pela Psy-Attack, Let it Out e Infinity-Tunes. Cria o evento Alquimia Indoor. Primeira vez no Universo Paralello (Chill Out).</p></article>
+          <article class="aa-item" data-ano="2018"><p class="aa-rot"><span>2018</span><span>04 / 12</span></p><p class="aa-txt" data-en="Atohmic is born. “Plantas” hits #1 on the Trackitdown Top 100 and the “Revival” EP hits #1 on Beatport’s Top 100 new releases in the genre. Produces Alquimia no Bloco.">Nasce o Atohmic. “Plantas” chega ao #1 do Top 100 do Trackitdown e o EP “Revival” chega ao #1 do Top 100 de lançamentos do Beatport no gênero. Produz a Alquimia no Bloco.</p></article>
+          <article class="aa-item" data-ano="2019"><p class="aa-rot"><span>2019</span><span>05 / 12</span></p><p class="aa-txt" data-en="Plays Low Club, at Mané Garrincha stadium, with Captain Hook and Capital Monkey. Produces FEME · Festival de Música Eletrônica.">Toca na Low Club, no estádio Mané Garrincha, com Captain Hook e Capital Monkey. Produz o FEME · Festival de Música Eletrônica.</p></article>
+          <article class="aa-item" data-ano="2020"><p class="aa-rot"><span>2020</span><span>06 / 12</span></p><p class="aa-txt" data-en="First psytrance set at Universo Paralello (Tropikalien).">Primeira apresentação de psytrance no Universo Paralello (Tropikalien).</p></article>
+          <article class="aa-item" data-ano="2021"><p class="aa-rot"><span>2021</span><span>07 / 12</span></p><p class="aa-txt" data-en="First show outside Goiás, DF and Bahia: Magic Forest, in Amazonas.">Primeira data fora de Goiás, DF e Bahia: Magic Forest, no Amazonas.</p></article>
+          <article class="aa-item" data-ano="2022"><p class="aa-rot"><span>2022</span><span>08 / 12</span></p><p class="aa-txt" data-en="First show abroad, at Village Festival Angelical Trance (Colombia). “Jabuticaba Fields” hits #1 on the Beatport Top 100. Produces Illusion 2.">Primeira data fora do país, no Village Festival Angelical Trance (Colômbia). “Jabuticaba Fields” chega ao #1 do Top 100 do Beatport. Produz a Illusion 2.</p></article>
+          <article class="aa-item" data-ano="2023"><p class="aa-rot"><span>2023</span><span>09 / 12</span></p><p class="aa-txt" data-en="303 Stage at Universo Paralello in January and, in December, his first official festival line-up. Releases one of the first AI-made videos over the 303 set and the “Amazônia” EP on Vagalume Records.">303 Stage do Universo Paralello em janeiro e, em dezembro, o primeiro line-up oficial do festival. Lança um dos primeiros vídeos com inteligência artificial sobre o set da 303 e o EP “Amazônia” pela Vagalume Records.</p></article>
+          <article class="aa-item" data-ano="2024"><p class="aa-rot"><span>2024</span><span>10 / 12</span></p><p class="aa-txt" data-en="Third 303 Stage, “Tropicus” on the Mainfloor with Capital Monkey, a 303 showcase, “Grade A” with Swarup and “Vivências” on X7M. Plays Reveilloz and Hipnótica. The UP set passes 250k plays on YouTube.">Terceira 303 Stage, “Tropicus” no Mainfloor com Capital Monkey, showcase da 303, “Grade A” com Swarup e “Vivências” pela X7M. Toca no Reveilloz e na Hipnótica. O set do UP passa de 250 mil plays no YouTube.</p></article>
+          <article class="aa-item" data-ano="2025"><p class="aa-rot"><span>2025</span><span>11 / 12</span></p><p class="aa-txt" data-en="“Lifeforms” and “Go Up” on 360 Records. Named a rising artist by House Mag. First show in Portugal. Produces Sunday Beats and Psyelements’ 6th anniversary.">“Lifeforms” e “Go Up” pela 360 Records. Citado pela House Mag como artista em ascensão. Primeira data em Portugal. Produz a Sunday Beats e os 6 anos da Psyelements.</p></article>
+          <article class="aa-item" data-ano="2026"><p class="aa-rot"><span>2026</span><span>12 / 12</span></p><p class="aa-txt" data-en="Joins HYT Lab.">Passa a integrar a HYT Lab.</p></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONCEITO · MANDALA (o núcleo do átomo encaixa no centro) -->
+<section class="conceito" id="conceito" aria-label="Conceito: Matter becomes frequency" data-en-aria-label="Concept: Matter becomes frequency">
+  <div class="conceito-fixo">
+    <div data-mandala class="mandala" id="mandala"></div>
+    <div class="conceito-meta"><span data-en="(04) Concept">(04) Conceito</span><span>Atohmic</span></div>
+    <div class="conceito-texto">
+      <p class="conceito-en">Matter becomes frequency: where form dissolves into vibration, and vibration becomes the language of music.</p>
+      <p class="conceito-pt">A matéria vira frequência: a forma se dissolve em vibração, e a vibração vira a linguagem da música.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SETS · SOUNDCLOUD -->
+<section class="secao sets bloco-preto escura" id="sets">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome">Sets</p><p class="cab-sub">SoundCloud · YouTube</p><p class="cab-num">(05)</p></header>
+    <div class="sec-corpo">
+      <h2 class="titulo p-titulo" id="pSets"><span data-en="Live">Ao</span> <span data-en="sets">vivo</span></h2>
+      <div class="sets-grade">
+        <div class="sets-player revela">
+          <div class="cartao-topo"><span>SoundCloud</span><a href="https://soundcloud.com/atohmic" target="_blank" rel="noopener"><span data-en="Open profile">Abrir perfil</span> ↗</a></div>
+          <div class="embed" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/atohmic&amp;color=%23e2190b&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" data-altura="460" data-titulo="Sets do Atohmic no SoundCloud">
+            <button type="button" class="embed-play"><span data-en="▶ Load the sets">▶ Carregar os sets</span></button>
+          </div>
+        </div>
+        <a class="sets-destaque revela" href="https://www.youtube.com/@atohmicmusic" target="_blank" rel="noopener">
+          <span class="cartao-topo"><span>YouTube</span><span>↗</span></span>
+          <strong><span data-contar="250">0</span><sup data-en="k">mil</sup></strong>
+          <span class="sd-txt" data-en="plays on the Universo Paralello set">plays no set do Universo Paralello</span>
+          <small data-en="Including one of the first AI-made videos over a set, recorded at the 303 Stage.">Inclui um dos primeiros vídeos com inteligência artificial sobre um set, gravado na 303 Stage.</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 MÚSICA · SPOTIFY (índice em tabela, como o catálogo da referência) -->
+<section class="secao musica" id="musica">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome" data-en="Music">Música</p><p class="cab-sub">Spotify · Beatport</p><p class="cab-num">(06)</p></header>
+    <div class="sec-corpo">
+      <div class="musica-cabeca">
+        <h2 class="titulo revela"><span data-en="Releases">Lança</span><span data-en="&#8203;">mentos</span></h2>
+      </div>
+      <div class="musica-player revela">
+        <iframe id="spotifyPlayer" title="Player do Spotify" src="about:blank" data-src="https://open.spotify.com/embed/track/4IUwWD7wAdZ9QsgdstGPb5?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="faixas-cab" aria-hidden="true"><span>No.</span><span data-en="Track">Faixa</span><span data-en="Credits">Créditos</span><span data-en="Year">Ano</span><span></span></div>
+      <ul class="faixas">
+        <li class="faixa revela" data-track="4IUwWD7wAdZ9QsgdstGPb5"><span class="fx-num">01</span><img src="assets/capas/vivencias.webp" alt="Capa de Vivências" data-en-alt="Vivências cover" loading="lazy"><h3>Vivências</h3><p>Atohmic · X7M Records</p><span class="fx-ano">2024</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/4IUwWD7wAdZ9QsgdstGPb5" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+        <li class="faixa revela" data-track="7N3UrGYaaDarJxPViSCggD"><span class="fx-num">02</span><img src="assets/capas/lifeforms.webp" alt="Capa de Lifeforms" data-en-alt="Lifeforms cover" loading="lazy"><h3>Lifeforms</h3><p>Atohmic, ASPX · 360 Records</p><span class="fx-ano">2025</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/7N3UrGYaaDarJxPViSCggD" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+        <li class="faixa revela" data-track="3mNqk3MAsQvjH01v218fMK"><span class="fx-num">03</span><img src="assets/capas/go-up.webp" alt="Capa de Go Up" data-en-alt="Go Up cover" loading="lazy"><h3>Go Up</h3><p>Atohmic · 360 Records</p><span class="fx-ano">2025</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/3mNqk3MAsQvjH01v218fMK" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+        <li class="faixa revela" data-track="4vzJHhs7c0IE2SwILTgeDv"><span class="fx-num">04</span><img src="assets/capas/grade-a.webp" alt="Capa de Grade A" data-en-alt="Grade A cover" loading="lazy"><h3>Grade A</h3><p>Swarup, Atohmic</p><span class="fx-ano">2024</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/4vzJHhs7c0IE2SwILTgeDv" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+        <li class="faixa revela" data-track="1pf9CXPxWoGUxr6zRP1goe"><span class="fx-num">05</span><img src="assets/capas/tapia.webp" alt="Capa de Tapiá" data-en-alt="Tapiá cover" loading="lazy"><h3>Tapiá</h3><p>Capital Monkey, Atohmic</p><span class="fx-ano">—</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/1pf9CXPxWoGUxr6zRP1goe" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+        <li class="faixa revela" data-track="0J5ZFtUuIypZiUZMrLGqcr"><span class="fx-num">06</span><img src="assets/capas/natura.webp" alt="Capa de Naturá" data-en-alt="Naturá cover" loading="lazy"><h3>Naturá</h3><p>Atohmic</p><span class="fx-ano">—</span><div class="faixa-acoes"><button type="button" class="botao botao--mini"><span data-en="Play here">Ouvir aqui</span></button><a href="https://open.spotify.com/track/0J5ZFtUuIypZiUZMrLGqcr" target="_blank" rel="noopener" class="botao botao--mini botao--linha">Spotify ↗</a></div></li>
+      </ul>
+      <p class="acoes"><a class="botao botao--linha" href="https://open.spotify.com/artist/4OX0u3CfrsnTjEfSfBFaXO" target="_blank" rel="noopener"><span data-en="Spotify profile">Perfil no Spotify</span> ↗</a> <a class="botao botao--linha" href="https://www.beatport.com/pt/artist/atohmic/697358" target="_blank" rel="noopener">Beatport ↗</a> <a class="botao botao--linha" href="https://soundcloud.com/atohmic" target="_blank" rel="noopener">SoundCloud ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 GALERIA (rolagem para o lado, como as "plates" da referência) -->
+<section class="galeria" id="galeria">
+  <div class="gal-fixo">
+    <header class="gal-cab">
+      <p class="rotulo"><span>(07)</span> <span data-en="Gallery">Galeria</span></p>
+      <h2 class="gal-titulo" data-en="Seven frames, one motion.">Sete quadros, um movimento.</h2>
+      <p class="texto-suave" data-en="Scroll and the photos slide sideways. Hi-res files in the presskit.">Role e as fotos correm para o lado. Em alta no presskit.</p>
+      <a class="botao botao--linha" href="https://drive.google.com/drive/folders/1MZL2N8Pr3nPdHAzeg6u75w1lqMR70_tx?usp=drive_link" target="_blank" rel="noopener"><span data-en="Hi-res photos">Fotos em alta</span> ↗</a>
+    </header>
+    <div class="gal-janela" id="galJanela">
+      <ul class="gal-trilho" id="galTrilho">
+        <li class="gal-item" style="--a:2/3;--h:66vh;--y:4vh"><figure><img src="assets/fotos/gal-1.webp" alt="Atohmic de costas com a camisa Gabriel 7, com rastro de movimento" data-en-alt="Atohmic from behind in a Gabriel 7 shirt, with motion trails" class="mb" style="object-position:50% 35%" loading="lazy"></figure><figcaption><span>01</span><span>Gabriel 7</span></figcaption></li>
+        <li class="gal-item" style="--a:4/5;--h:48vh;--y:24vh"><figure><img src="assets/fotos/gal-2.webp" alt="Perfil do Atohmic com camisa psicodélica preta e branca" data-en-alt="Atohmic in profile, black and white psychedelic shirt" class="mb" style="object-position:50% 25%" loading="lazy"></figure><figcaption><span>02</span><span data-en="Profile">Perfil</span></figcaption></li>
+        <li class="gal-item" style="--a:3/4;--h:58vh;--y:0vh"><figure><img src="assets/fotos/gal-3.webp" alt="Atohmic de corpo inteiro, camiseta preta" data-en-alt="Full-length Atohmic in a black t-shirt" class="mb" style="object-position:50% 20%" loading="lazy"></figure><figcaption><span>03</span><span data-en="Full length">Corpo inteiro</span></figcaption></li>
+        <li class="gal-item" style="--a:1/1;--h:44vh;--y:20vh"><figure><img src="assets/fotos/gal-4.webp" alt="Atohmic com a camisa de beisebol, mão na têmpora" data-en-alt="Atohmic in a baseball shirt, hand on his temple" class="mb" style="object-position:50% 25%" loading="lazy"></figure><figcaption><span>04</span><span data-en="Baseball">Beisebol</span></figcaption></li>
+        <li class="gal-item" style="--a:2/3;--h:64vh;--y:6vh"><figure><img src="assets/fotos/gal-5.webp" alt="Retrato espelhado do Atohmic com camisa psicodélica" data-en-alt="Mirrored portrait of Atohmic in a psychedelic shirt" class="mb" style="object-position:50% 30%" loading="lazy"></figure><figcaption><span>05</span><span data-en="Mirror">Espelho</span></figcaption></li>
+        <li class="gal-item" style="--a:4/5;--h:50vh;--y:16vh"><figure><img src="assets/fotos/gal-6.webp" alt="Atohmic segurando um celular com a própria foto, efeito infinito" data-en-alt="Atohmic holding a phone showing his own photo, infinite effect" class="mb" style="object-position:50% 30%" loading="lazy"></figure><figcaption><span>06</span><span data-en="Infinite">Infinito</span></figcaption></li>
+        <li class="gal-item" style="--a:3/4;--h:60vh;--y:2vh"><figure><img src="assets/fotos/gal-7.webp" alt="Atohmic com as mãos unidas, camisa psicodélica" data-en-alt="Atohmic with hands together, psychedelic shirt" class="mb" style="object-position:50% 25%" loading="lazy"></figure><figcaption><span>07</span><span data-en="Hands">Mãos</span></figcaption></li>
+      </ul>
+    </div>
+    <ol class="gal-progresso" id="galProgresso" aria-hidden="true"><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li><li>07</li></ol>
+  </div>
+</section>
+
+<!-- CONCEITO 2 · MANIFESTO: colagem de 5 fotos; a frase sobe mais rápido e passa ENTRE as fotos (collage-spread, como no kit do NOMUD) -->
+<section class="secao essencia bloco-preto escura" id="essencia">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome">Atohmic</p><p class="cab-sub" data-en="Manifesto">Manifesto</p><p class="cab-num">(—)</p></header>
+    <div class="sec-corpo"></div>
+  </div>
+  <div class="essencia-colagem" data-cx="collage-spread" data-velocidade-texto="0.5" data-descer="20" data-abrir="15">
+    <img src="assets/fotos/col-maos.webp" alt="Atohmic com as mãos unidas, camiseta preta" data-en-alt="Atohmic with hands together, black t-shirt" loading="lazy" style="object-position:50% 25%">
+    <img src="assets/fotos/col-2.webp" alt="Atohmic de camisa estampada vermelha, fundo cinza" data-en-alt="Atohmic in a red patterned shirt, grey background" loading="lazy" style="object-position:50% 20%">
+    <img src="assets/fotos/col-3.webp" alt="Atohmic de costas com a camisa Gabriel 7, luz vermelha" data-en-alt="Atohmic from behind in a Gabriel 7 jersey, red light" loading="lazy" style="object-position:50% 30%">
+    <img src="assets/fotos/col-4.webp" alt="Atohmic de camiseta preta, mãos cruzadas" data-en-alt="Atohmic in a black t-shirt, hands crossed" loading="lazy" style="object-position:50% 30%">
+    <img src="assets/fotos/essencia.webp" alt="Atohmic estendendo a mão para a câmera" data-en-alt="Atohmic reaching toward the camera" loading="lazy" style="object-position:50% 25%">
+    <div data-texto class="essencia-texto">
+      <p class="essencia-frase"><span data-en="Atohmic is motion,">Atohmic é movimento,</span> <span data-en="frequency and a state of">frequência e estado de</span> <em data-en="consciousness.">consciência.</em></p>
+      <p class="essencia-sub" data-en="An identity that doesn’t rely on intensity alone to be recognized.">Uma identidade que não depende apenas da intensidade para ser reconhecida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 REDES -->
+<section class="secao redes" id="redes">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome" data-en="Social media">Redes sociais</p><p class="cab-sub">@atohmic_music</p><p class="cab-num">(08)</p></header>
+    <div class="sec-corpo">
+      <h2 class="titulo revela"><span data-en="Follow">Acompanhe</span> <em>Atohmic.</em></h2>
+      <div class="redes-orbita" id="redesOrbita">
+        <figure class="redes-foto" id="pRedes"><img src="assets/fotos/redes-vermelho.webp" alt="Atohmic sob luz vermelha, estendendo a mão" data-en-alt="Atohmic in red light, reaching out" class="p-foto" loading="lazy"></figure>
+        <svg class="redes-elipses" viewBox="0 0 1000 640" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="500" cy="320" rx="470" ry="250"/><ellipse cx="500" cy="320" rx="470" ry="250" transform="rotate(14 500 320)"/><ellipse cx="500" cy="320" rx="470" ry="250" transform="rotate(-14 500 320)"/></svg>
+        <ul class="redes-eletrons">
+          <li><a href="https://www.instagram.com/atohmic_music/" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/instagram.svg)" aria-hidden="true"></i><b>Instagram</b><span>@atohmic_music</span><em data-en="21k followers">21 mil seguidores</em></a></li>
+          <li><a href="https://open.spotify.com/artist/4OX0u3CfrsnTjEfSfBFaXO" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/spotify.svg)" aria-hidden="true"></i><b>Spotify</b><span>Atohmic</span><em data-en="11.7k monthly listeners">11,7 mil ouvintes/mês</em></a></li>
+          <li><a href="https://soundcloud.com/atohmic" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/soundcloud.svg)" aria-hidden="true"></i><b>SoundCloud</b><span>/atohmic</span><em>Sets</em></a></li>
+          <li><a href="https://www.youtube.com/@atohmicmusic" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/youtube.svg)" aria-hidden="true"></i><b>YouTube</b><span>@atohmicmusic</span><em data-en="250k plays">250 mil plays</em></a></li>
+          <li><a href="https://www.beatport.com/pt/artist/atohmic/697358" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/beatport.svg)" aria-hidden="true"></i><b>Beatport</b><span>Atohmic</span><em>2× #1</em></a></li>
+          <li><a href="https://www.tiktok.com/@atohmic_" target="_blank" rel="noopener"><i class="rede-icone" style="--ic:url(assets/img/icones/tiktok.svg)" aria-hidden="true"></i><b>TikTok</b><span>@atohmic_</span><em data-en="Behind the scenes">Bastidores</em></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 BOOKING -->
+<section class="secao booking" id="booking">
+  <div class="caixa grade-sec">
+    <header class="cab revela"><p class="cab-nome">Booking</p><p class="cab-sub" data-en="2027 dates">Datas 2027</p><p class="cab-num">(09)</p></header>
+    <div class="sec-corpo booking-grade">
+      <div class="booking-texto">
+        <h2 class="booking-titulo revela"><span data-en="Have a date in mind?">Tem uma data em mente?</span><br><span data-en="Talk to HYT Lab.">Fale com a HYT Lab.</span></h2>
+        <p class="texto-suave revela" data-en="HYT Lab is Atohmic’s agency. For dates, fees and technical rider, reach out on WhatsApp.">A HYT Lab é a agência do Atohmic. Para datas, valores e rider técnico, fale pelo WhatsApp.</p>
+        <a class="whats revela" id="whats" href="https://wa.me/5511941334056?text=Ol%C3%A1!%20Vi%20o%20m%C3%ADdia%20kit%20do%20Atohmic%20e%20quero%20consultar%20uma%20data." data-en-href="https://wa.me/5511941334056?text=Hi!%20I%20saw%20Atohmic%E2%80%99s%20media%20kit%20and%20would%20like%20to%20check%20a%20date." target="_blank" rel="noopener">
+          <span>WhatsApp · HYT Lab</span><strong>+55 11 94133-4056</strong><i>↗</i>
+        </a>
+        <a class="booking-insta revela" href="https://www.instagram.com/hyt.lab/" target="_blank" rel="noopener"><span>Instagram · HYT Lab</span><strong>@hyt.lab</strong><i>↗</i></a>
+        <div class="acoes revela">
+          <a class="botao botao--linha" href="https://drive.google.com/drive/folders/1MZL2N8Pr3nPdHAzeg6u75w1lqMR70_tx?usp=drive_link" target="_blank" rel="noopener">Presskit ↗</a>
+        </div>
+      </div>
+      <aside class="booking-lado revela">
+        <figure class="booking-foto"><img src="assets/fotos/booking.webp" alt="Retrato do Atohmic, camiseta preta e óculos escuros" data-en-alt="Portrait of Atohmic, black t-shirt and dark sunglasses" class="mb" loading="lazy"></figure>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER (como o contato da referência: frase grande, WhatsApp, colunas; a marca é formada pelas partículas) -->
+<footer class="rodape escura" id="rodape">
+  <div class="caixa rodape-grade">
+    <div class="cab cab--claro"><p class="cab-nome" data-en="Contact">Contato</p><p class="cab-sub">Booking 2027</p><p class="cab-num">(10)</p></div>
+    <div class="rodape-centro">
+      <p class="rodape-frase">Matter becomes<br><em>frequency.</em></p>
+      <a class="rodape-whats" href="https://wa.me/5511941334056" target="_blank" rel="noopener">WhatsApp · +55 11 94133-4056 <i>↗</i></a>
+    </div>
+    <dl class="rodape-dados">
+      <div><dt data-en="Agency">Agência</dt><dd><a href="https://www.instagram.com/hyt.lab/" target="_blank" rel="noopener">HYT Lab · @hyt.lab</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/atohmic_music/" target="_blank" rel="noopener">@atohmic_music</a></dd></div>
+      <div><dt data-en="Listen">Ouvir</dt><dd><a href="https://open.spotify.com/artist/4OX0u3CfrsnTjEfSfBFaXO" target="_blank" rel="noopener">Spotify</a> · <a href="https://soundcloud.com/atohmic" target="_blank" rel="noopener">SoundCloud</a> · <a href="https://www.beatport.com/pt/artist/atohmic/697358" target="_blank" rel="noopener">Beatport</a></dd></div>
+      <div><dt>Presskit</dt><dd><a href="https://drive.google.com/drive/folders/1MZL2N8Pr3nPdHAzeg6u75w1lqMR70_tx?usp=drive_link" target="_blank" rel="noopener">Google Drive ↗</a></dd></div>
+    </dl>
+  </div>
+  <div class="rodape-marca" id="pMarca"><img src="assets/img/logo-branco.png" alt="Atohmic" width="1651" height="191" class="rodape-marca-img"></div>
+  <div class="caixa rodape-base"><span>© 2027 Atohmic</span><nav aria-label="Rodapé" data-en-aria-label="Footer"><a href="#topo" data-en="Home">Início</a><a href="#release">Release</a><a href="#marcos" data-en="Milestones">Marcos</a><a href="#booking">Booking</a></nav><span data-en="Media kit">Mídia kit</span></div>
+</footer>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="assets/cx/numbered-plus-toggle.js"></script>
+<script src="assets/cx/collage-spread.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="app.js"></script>
+<script src="assets/js/mandala.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module" src="assets/js/atomo3d.js"></script>
+<script src="assets/js/fundo-mandala.js"></script>
+<script src="assets/js/particulas.js"></script>
+</body>
+</html>

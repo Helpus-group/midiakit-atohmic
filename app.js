@@ -213,6 +213,20 @@
   }, { rootMargin: "120px 0px", threshold: 0.15 });
   vids.forEach(function (b) { io.observe(b.querySelector(".vid-loop")); });
 
+  // trilho: setas e barra de progresso
+  var trilho = document.querySelector(".vids"), bAnt = document.getElementById("vidsAnt"), bProx = document.getElementById("vidsProx"), barra = document.getElementById("vidsBarra");
+  function passo() { var c = trilho.querySelector(".vid"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 16) : 300; }
+  function estado() {
+    var max = trilho.scrollWidth - trilho.clientWidth, x = trilho.scrollLeft;
+    if (bAnt) bAnt.disabled = x < 4; if (bProx) bProx.disabled = x > max - 4;
+    if (barra) { var w = Math.min(1, trilho.clientWidth / trilho.scrollWidth), pw = barra.parentNode.clientWidth; barra.style.setProperty("--w", (w * 100) + "%"); barra.style.setProperty("--x", (max > 0 ? x / max * (1 - w) * pw : 0) + "px"); }
+  }
+  if (trilho) {
+    if (bAnt) bAnt.addEventListener("click", function () { trilho.scrollBy({ left: -passo() * 2, behavior: "smooth" }); });
+    if (bProx) bProx.addEventListener("click", function () { trilho.scrollBy({ left: passo() * 2, behavior: "smooth" }); });
+    trilho.addEventListener("scroll", estado, { passive: true }); addEventListener("resize", estado); estado();
+  }
+
   var tela = document.getElementById("vidTela"), tv = document.getElementById("vidTelaV"), tit = document.getElementById("vidTelaTit"), atual = 0;
   if (!tela || !tela.showModal) { vids.forEach(function (b) { b.addEventListener("click", function () { window.open(b.dataset.video, "_blank"); }); }); return; }
   function abrir(i) {

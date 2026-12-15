@@ -208,7 +208,7 @@
     heroMeio: { atomo: 1, tom: 1, frente: 1, cor: COR_TINTA, ret: function () { var pr = palco.getBoundingClientRect(), m = Math.min(innerWidth * (cel ? .78 : .44), innerHeight * .7); return { x: innerWidth / 2 - m / 2, y: pr.top + pr.height / 2 - m / 2, w: m, h: m }; }, tamP: tam * 1.1 },
     release:  { am: amostraUniforme(), forma: function (P) { formaPlana(P, caixa(relImg), this.am, tam); } },
     som:      { atomo: 1, tom: 1, cor: COR_TINTA, ret: function () { return caixa(somAlvo); }, tamP: tam * .9 },
-    poeira:   { cor: COR_POEIRA, forma: function (P) { formaPoeira(P, tam * .9); } },
+    poeira:   { fundo: 1, cor: COR_POEIRA, forma: function (P) { formaPoeira(P, tam * .9); } },
     nucleo:   { atomo: 1, tom: 1, brilho: 1, cor: COR_NUC, ret: function () {
       var r = mandala.getBoundingClientRect(), R = mandala.mandala ? mandala.mandala.raio() : Math.min(r.width * .42, r.height * .33), d = R * .62;
       return { x: r.left + r.width / 2 - d / 2, y: r.top + r.height * .44 - d / 2, w: d, h: d }; }, tamP: tam * .8 },
@@ -303,6 +303,25 @@
   addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.addEventListener("pointerleave", function () { mx = my = -9999; });
 
+  /* ---------- zonas limpas (v4.5): as partículas da frente quase somem em cima de vídeos, fotos e textos, para não atrapalhar a leitura ---------- */
+  var LIMPO_MIDIA = ".vid-bt, .essencia-colagem img, .gal-item img, .musica-player, .sets-player, .faixa img, .booking-foto, .ed img, .som-mini, .vid-tela";
+  var LIMPO_TEXTO = "main > section:not(.hero) :is(p, h2:not(.p-titulo), h3, .faixa, .botao, .num-card, li.vid), .rodape :is(p, a, h2)";
+  var elMidia = [], elTexto = [], ZX0 = new Float32Array(64), ZY0 = new Float32Array(64), ZX1 = new Float32Array(64), ZY1 = new Float32Array(64), ZK = new Float32Array(64), nZ = 0, qZ = 0;
+  function listarLimpos() { elMidia = $$(LIMPO_MIDIA); elTexto = $$(LIMPO_TEXTO); }
+  function zonas() {
+    nZ = 0; var vh = innerHeight, vw = innerWidth;
+    function add(list, k, pad) {
+      for (var i = 0; i < list.length && nZ < 64; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.bottom < -20 || r.top > vh + 20 || r.width < 2 || r.height < 2 || r.right < 0 || r.left > vw) continue;
+        if (getComputedStyle(list[i]).opacity === "0") continue;
+        ZX0[nZ] = r.left - pad; ZY0[nZ] = r.top - pad; ZX1[nZ] = r.right + pad; ZY1[nZ] = r.bottom + pad; ZK[nZ] = k; nZ++;
+      }
+    }
+    add(elMidia, .04, 6); add(elTexto, .12, 10);
+  }
+  function $$(q) { return Array.prototype.slice.call(document.querySelectorAll(q)); }
+
   /* ---------- quadro ---------- */
   var ult = 0;
   function quadro(t) {
@@ -350,6 +369,12 @@
     for (var j = 0; j < N; j += passo) { ax += PA[j * 3]; ay += PA[j * 3 + 1]; if (!mesmo) { bx += PB[j * 3]; by += PB[j * 3 + 1]; } }
     var nn = Math.ceil(N / passo); ax /= nn; ay /= nn; bx /= nn; by /= nn;
     var giro = (A.e === E.heroIni && B.e === E.heroMeio) ? .25 : 1, raioMouse = cel ? 0 : 80;
+    // camada: "frente" (hero, sets, manifesto, marca) desenha tudo por cima; "fundo" (poeira) tudo por baixo; no redemoinho vale a etapa que domina
+    var dom = (A === B || m < .5) ? A.e : B.e, tudoFrente = !glB || (dom.frente && !dom.fundo), tudoFundo = !!(glB && dom.fundo);
+    if (!tudoFrente && !tudoFundo && glB && (A.e.frente || B.e.frente)) tudoFrente = true;
+    if ((qZ = (qZ + 1) % 3) === 0 || !nZ) zonas();
+    // manifesto: só ~35% da poeira acende (o resto apaga), para não cobrir as fotos
+    var wEss = (A.e === E.essencia ? (A === B ? 1 : 1 - suave(m)) : 0) + (B.e === E.essencia && A !== B ? suave(m) : 0);
     for (var i = 0; i < N; i++) {
       var i3 = i * 3, i4 = i * 4, x, yy, z, e = 0;
       if (mesmo) { x = PA[i3]; yy = PA[i3 + 1]; z = PA[i3 + 2]; for (var c = 0; c < 4; c++) COR[i4 + c] = cA[i4 + c]; }
@@ -370,23 +395,30 @@
       }
       VX[i] = (VX[i] - OX[i] * .045) * .88; VY[i] = (VY[i] - OY[i] * .045) * .88; OX[i] += VX[i]; OY[i] += VY[i];
       OUT[i3] = x + OX[i]; OUT[i3 + 1] = yy + OY[i]; OUT[i3 + 2] = z; COR[i4 + 3] *= (HALO[i] && fAt > 0) ? (some + (1 - some) * haloVis * (R1[i] < .5 ? 1 : .35)) : some;
+      if (wEss > 0 && R4[i] > .35) COR[i4 + 3] *= 1 - wEss;
+      if (nZ) {
+        var qx = OUT[i3], qy = OUT[i3 + 1], kz = 1;
+        for (var zz = 0; zz < nZ; zz++) if (qx > ZX0[zz] && qx < ZX1[zz] && qy > ZY0[zz] && qy < ZY1[zz] && ZK[zz] < kz) kz = ZK[zz];
+        if (kz < 1) COR[i4 + 3] *= kz;
+      }
     }
 
     // energia da mandala: acende quando o núcleo chega
     if (mandala && mandala.mandala) mandala.mandala.energia(B.e === E.nucleo ? (A === B ? 1 : m) : A.e === E.nucleo ? 1 - m : 0);
     // sobre a hero, os blocos pretos e o footer tudo fica na frente (o fundo some atrás das fotos e do preto)
-    if (!glB || A.e.frente || B.e.frente) { glF.desenhar(0, N); if (glB) glB.desenhar(0, 0); }
+    if (tudoFrente) { glF.desenhar(0, N); if (glB) glB.desenhar(0, 0); }
+    else if (tudoFundo) { glF.desenhar(0, 0); glB.desenhar(0, N); }
     else { glF.desenhar(0, NF); glB.desenhar(NF, N - NF); }
   }
 
   var tRe;
-  function refazer() { tamanho(); medir(); prepararAmostras(); }
+  function refazer() { tamanho(); medir(); prepararAmostras(); listarLimpos(); }
   addEventListener("resize", function () { clearTimeout(tRe); tRe = setTimeout(refazer, 200); });
   addEventListener("idioma", function () { setTimeout(function () { if (sets) { var a = amostraTexto(sets, COR_CLARO); if (a) E.sets.am = a; } }, 60); });
   addEventListener("load", function () { medir(); prepararAmostras(); });
   // a altura da página muda com imagens e embeds: remede de tempos em tempos
   new ResizeObserver(function () { medir(); }).observe(document.body);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { refazer(); });
-  tamanho(); medir(); prepararAmostras();
+  tamanho(); medir(); prepararAmostras(); listarLimpos();
   requestAnimationFrame(quadro);
 })();

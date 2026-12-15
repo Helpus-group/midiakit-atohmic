@@ -138,7 +138,7 @@ main, .rodape { position: relative; z-index: 1; }
   opacity: 0; transition: opacity .5s var(--ease); }
 .menu-tela[hidden] { display: none; }
 .menu-tela.visivel { opacity: 1; }
-.menu-tela ol { list-style: none; margin: 0 auto; padding: 0; width: min(1240px, 100%); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 6vw; }
+.menu-tela ol { list-style: none; margin: 0 auto; padding: 0; width: min(1240px, 100%); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 6vw; }
 .menu-tela li { border-bottom: 1px solid var(--linha); }
 .menu-tela a { display: flex; align-items: baseline; gap: 18px; padding: 12px 0; text-decoration: none; font: 600 clamp(32px, 4.6vw, 72px)/1 var(--fonte-titulo); letter-spacing: -.055em;
   transform: translateY(20px); opacity: 0; transition: transform .7s var(--ease), opacity .7s var(--ease), color .3s; }
@@ -550,3 +550,46 @@ html[data-idioma="pt"] .ed-fila::before { content: "LINHA DOS OLHOS · 145 CM"; 
 @media (max-width: 760px) {
   .rodape-atomo { position: absolute; display: block; right: 2%; left: auto; top: calc(100% + 70px); bottom: auto; width: 118px; margin: 0; }
 }
+
+/* ---------- 06 VÍDEOS (v4.4): drops verticais em 3 colunas desencontradas; clique abre o vídeo com som ---------- */
+.videos-cabeca { display: grid; grid-template-columns: 1fr minmax(0, 34ch); align-items: end; gap: 24px 40px; margin-bottom: clamp(36px, 5vw, 72px); }
+.videos-cabeca .titulo { margin: 0; }
+.videos-cabeca .texto-suave { margin: 0; font-size: 15px; }
+.vids { list-style: none; margin: 0; padding: 0 0 clamp(40px, 6vw, 110px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); align-items: start; }
+.vid:nth-child(even) { transform: translateY(clamp(40px, 6vw, 110px)); }
+.vid:nth-child(even).revela:not(.visto) { transform: translateY(calc(clamp(40px, 6vw, 110px) + 36px)); }
+@media (max-width: 1200px) and (min-width: 901px) { .vids { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.vid.revela { transition-delay: calc(var(--d, 0) * 90ms); }
+.vid-bt { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; background: var(--tinta); color: #fff; cursor: pointer; overflow: hidden; text-align: left; font: inherit; }
+.vid-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.9); }
+.vid-bt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .45) 0, transparent 22%, transparent 62%, rgb(0 0 0 / .7) 100%); pointer-events: none; }
+.vid-bt:hover .vid-loop, .vid-bt:focus-visible .vid-loop { transform: scale(1.06); filter: saturate(1.1); }
+.vid-topo, .vid-pe { position: absolute; left: 0; right: 0; z-index: 1; display: flex; justify-content: space-between; gap: 8px; padding: 12px 13px; }
+.vid-topo { top: 0; font: 500 10px/1 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; }
+.vid-pe { bottom: 0; align-items: flex-end; }
+.vid-pe strong { font: 800 clamp(15px, 1.25vw, 22px)/.95 var(--fonte-titulo); letter-spacing: -.04em; text-transform: uppercase; }
+.vid-som { position: absolute; left: 50%; top: 50%; padding: 10px 13px; background: var(--vermelho); white-space: nowrap; font: 500 10.5px/1 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; transform: translate(-50%, -40%); opacity: 0; transition: opacity .4s, transform .4s var(--ease); }
+.vid-bt:hover .vid-som, .vid-bt:focus-visible .vid-som { opacity: 1; transform: translate(-50%, -50%); }
+@media (hover: none) { .vid-som { opacity: 1; transform: translate(-50%, -50%); } }
+@media (max-width: 900px) {
+  .videos-cabeca { grid-template-columns: 1fr; }
+  .vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
+  .vids::-webkit-scrollbar { display: none; }
+  .vid, .vid:nth-child(n), .vid:nth-child(n).revela:not(.visto) { flex: 0 0 min(64vw, 300px); transform: none; scroll-snap-align: start; }
+  .vids { padding-bottom: 0; }
+  .vid-pe strong { font-size: 20px; }
+}
+
+/* tela do vídeo com som */
+.vid-tela { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 8 8 / .94); color: #f3f1ec; }
+.vid-tela::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(8px); }
+.vid-tela[open] { display: flex; align-items: center; justify-content: center; animation: vidTela .45s var(--ease); }
+@keyframes vidTela { from { opacity: 0; } }
+.vid-tela-caixa { display: flex; flex-direction: column; align-items: center; gap: 14px; height: calc(100dvh - 120px); }
+.vid-tela video { height: 100%; aspect-ratio: 9 / 16; max-width: calc(100vw - 32px); object-fit: contain; background: #000; }
+.vid-tela-barra { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-width: min(360px, 92vw); }
+.vid-tela-barra p { margin: 0; font: 500 11.5px/1 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; }
+.vid-tela-nav, .vid-tela-fechar { background: none; border: 1px solid rgb(243 241 236 / .4); color: inherit; cursor: pointer; font: 500 12px/1 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; }
+.vid-tela-nav:hover, .vid-tela-fechar:hover { background: var(--vermelho); border-color: var(--vermelho); }
+.vid-tela-fechar { position: absolute; top: 20px; right: 20px; }
+@media print { .videos { display: none; } }

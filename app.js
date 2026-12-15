@@ -195,3 +195,40 @@
     addEventListener("scroll", function () { topo(); redes(0); anoAno(); mandalaCor(); }); topo(); redes(0); anoAno();
   } else requestAnimationFrame(quadro);
 })();
+
+/* ---------- 06 vídeos (v4.4): loop mudo só quando visível; clique abre o vídeo inteiro com som ---------- */
+(function () {
+  var vids = Array.prototype.slice.call(document.querySelectorAll(".vid-bt"));
+  if (!vids.length) return;
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (calmo) return;
+        if (!v.src) { v.src = v.dataset.src; }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.src) v.pause();
+    });
+  }, { rootMargin: "120px 0px", threshold: 0.15 });
+  vids.forEach(function (b) { io.observe(b.querySelector(".vid-loop")); });
+
+  var tela = document.getElementById("vidTela"), tv = document.getElementById("vidTelaV"), tit = document.getElementById("vidTelaTit"), atual = 0;
+  if (!tela || !tela.showModal) { vids.forEach(function (b) { b.addEventListener("click", function () { window.open(b.dataset.video, "_blank"); }); }); return; }
+  function abrir(i) {
+    atual = (i + vids.length) % vids.length;
+    var b = vids[atual];
+    tv.src = b.dataset.video; tv.poster = b.querySelector(".vid-loop").poster;
+    tit.textContent = "Drop " + String(atual + 1).padStart(2, "0") + " · " + b.dataset.titulo;
+    if (!tela.open) tela.showModal();
+    var p = tv.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function fechar() { tv.pause(); tv.removeAttribute("src"); tv.load(); if (tela.open) tela.close(); }
+  vids.forEach(function (b, i) { b.addEventListener("click", function () { abrir(i); }); });
+  document.getElementById("vidTelaFechar").addEventListener("click", fechar);
+  Array.prototype.forEach.call(tela.querySelectorAll(".vid-tela-nav"), function (n) { n.addEventListener("click", function () { abrir(atual + parseInt(n.dataset.passo, 10)); }); });
+  tela.addEventListener("click", function (e) { if (e.target === tela) fechar(); });
+  tela.addEventListener("cancel", function (e) { e.preventDefault(); fechar(); });
+  tela.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") abrir(atual + 1); if (e.key === "ArrowLeft") abrir(atual - 1); });
+  tv.addEventListener("ended", function () { abrir(atual + 1); });
+})();

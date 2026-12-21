@@ -304,7 +304,7 @@
   document.addEventListener("pointerleave", function () { mx = my = -9999; });
 
   /* ---------- zonas limpas (v4.5): as partículas da frente quase somem em cima de vídeos, fotos e textos, para não atrapalhar a leitura ---------- */
-  var LIMPO_MIDIA = ".vid-bt, .essencia-colagem img, .gal-item img, .musica-player, .sets-player, .faixa img, .booking-foto, .ed img, .som-mini, .vid-tela";
+  var LIMPO_MIDIA = ".vid-bt, .vdest-quadro, .essencia-colagem img, .gal-item img, .musica-player, .sets-player, .faixa img, .booking-foto, .ed img, .som-mini, .vid-tela";
   var LIMPO_TEXTO = "main > section:not(.hero) :is(p, h2:not(.p-titulo), h3, .faixa, .botao, .num-card, li.vid), .rodape :is(p, a, h2)";
   var elMidia = [], elTexto = [], ZX0 = new Float32Array(64), ZY0 = new Float32Array(64), ZX1 = new Float32Array(64), ZY1 = new Float32Array(64), ZK = new Float32Array(64), nZ = 0, qZ = 0;
   function listarLimpos() { elMidia = $$(LIMPO_MIDIA); elTexto = $$(LIMPO_TEXTO); }

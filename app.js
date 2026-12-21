@@ -246,3 +246,15 @@
   tela.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") abrir(atual + 1); if (e.key === "ArrowLeft") abrir(atual - 1); });
   tv.addEventListener("ended", function () { abrir(atual + 1); });
 })();
+
+/* ---------- vídeo horizontal em destaque: carrega o YouTube só no clique ---------- */
+document.querySelectorAll(".vdest-capa").forEach(function (bt) {
+  bt.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.title = bt.dataset.titulo;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + bt.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    bt.replaceWith(f); f.focus();
+  });
+});

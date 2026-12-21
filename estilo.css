@@ -597,3 +597,25 @@ html[data-idioma="pt"] .ed-fila::before { content: "LINHA DOS OLHOS · 145 CM"; 
 .vid-tela-nav:hover, .vid-tela-fechar:hover { background: var(--vermelho); border-color: var(--vermelho); }
 .vid-tela-fechar { position: absolute; top: 20px; right: 20px; }
 @media print { .videos { display: none; } }
+
+/* ---------- vídeo horizontal em destaque (dentro de Vídeos, largura toda) ---------- */
+.vdest { margin-top: clamp(64px, 8vw, 128px); }
+.vdest-quadro { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0a09; }
+.vdest-quadro iframe, .vdest-capa { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vdest-capa { padding: 0; background: none; color: #fff; cursor: pointer; }
+.vdest-capa:focus-visible { outline-offset: -6px; }
+.vdest-capa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.vdest-capa:hover img { transform: scale(1.025); }
+.vdest-play { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 16px; padding: clamp(20px, 2vw, 32px) clamp(24px, 2.6vw, 42px); background: var(--vermelho); font: 500 clamp(12px, 1vw, 15px)/1 var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; transition: background .35s, color .35s; }
+.vdest-play svg { width: clamp(18px, 1.8vw, 28px); fill: currentColor; }
+.vdest-capa:hover .vdest-play { background: #f3f1ec; color: #0b0a09; }
+.vdest-pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-top: 26px; }
+.vdest-pe h3 { margin: 0; font: 800 clamp(22px, 3vw, 52px)/1 "Unbounded", var(--fonte-titulo); letter-spacing: -.04em; }
+.vdest-pe p { margin: 14px 0 0; font: 400 12px/1.4 var(--fonte-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave); }
+.vdest-pe .botao { flex: none; }
+@media (max-width: 760px) {
+  .vdest-play { gap: 10px; padding: 13px 15px; font-size: 11px; }
+  .vdest-play svg { width: 14px; }
+  .vdest-pe { flex-direction: column; align-items: stretch; margin-top: 20px; }
+  .vdest-pe .botao { width: 100%; justify-content: center; }
+}

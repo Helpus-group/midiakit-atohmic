@@ -228,7 +228,8 @@ img.mb:hover { filter: none; }
 @media (max-width: 1100px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numeros li:first-child { grid-column: 1 / -1; } .num-card { min-height: 220px; } }
 
 /* edições emolduradas (como "Take one home" da referência) */
-.edicoes { position: relative; margin-bottom: clamp(100px, 11vw, 170px); }
+.edicoes { position: relative; }
+.edicoes .ed-fila:last-child { margin-bottom: 0; }
 .ed-linha { display: none; }
 .ed-fila { position: relative; display: grid; grid-template-columns: 1.35fr 1fr .78fr; gap: clamp(20px, 3vw, 56px); align-items: center; margin-bottom: clamp(60px, 7vw, 110px); }
 .ed-fila--inv { grid-template-columns: .78fr 1fr 1.35fr; }
